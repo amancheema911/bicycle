@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-23T14:20:49.809Z",
+  "heroFrameCount": 60,
+  "dismantleFrameCount": 20,
+  "sources": {
+    "heroClip1": "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\public\\assets\\frames\\_clip1-recover",
+    "heroClip2": "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\public\\clip-2-frames",
+    "heroClip3": "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\public\\clip-3-frames",
+    "dismantle": "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\public\\e1-e2-clip-frames"
+  },
+  "missingRequestedDirectories": [
+    "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\frames\\hero section\\clip 1",
+    "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\frames\\hero section\\clip 2",
+    "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\frames\\hero section\\clip 3",
+    "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\frames\\dismantle"
+  ],
+  "fallbacks": {
+    "heroClip1": "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\public\\assets\\frames\\_clip1-recover",
+    "heroClip2": "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\public\\clip-2-frames",
+    "heroClip3": "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\public\\clip-3-frames",
+    "dismantle": "C:\\wamp64\\www\\bike\\bicycle\\bicycle\\public\\e1-e2-clip-frames"
+  },
+  "duplicatesRemoved": [],
+  "sizes": {
+    "hero": {
+      "files": 60,
+      "bytes": 1984128
+    },
+    "heroMobile": {
+      "files": 60,
+      "bytes": 956134
+    },
+    "dismantle": {
+      "files": 20,
+      "bytes": 1075736
+    },
+    "dismantleMobile": {
+      "files": 20,
+      "bytes": 542982
+    }
+  }
+}

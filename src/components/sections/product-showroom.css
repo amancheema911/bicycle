@@ -1,0 +1,441 @@
+.ride-accordion {
+  position: relative;
+  isolation: isolate;
+  color: var(--black);
+}
+
+.ride-accordion__pin {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.ride-accordion__inner {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  padding: 92px 3.4vw 28px;
+  gap: 18px;
+}
+
+.ride-accordion__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ride-accordion__heading {
+  margin: 0;
+  font-family: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  font-size: clamp(3rem, 6.4vw, 6rem);
+  line-height: 0.82;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+
+.ride-accordion__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 18px 22px;
+  padding-bottom: 10px;
+}
+
+.ride-accordion__filter {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.ride-accordion__filter.is-active,
+.ride-accordion__filter[aria-selected="true"],
+.ride-accordion__filter:hover,
+.ride-accordion__filter:focus-visible {
+  color: var(--studio);
+}
+
+.ride-accordion__row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-height: 0;
+  height: 100%;
+}
+
+.ride-accordion__panel {
+  position: relative;
+  flex: 0 0 auto;
+  width: 15%;
+  min-width: 0;
+  height: 100%;
+  overflow: visible;
+  background: transparent;
+}
+
+.ride-accordion__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--white);
+  transform: skewX(-10deg);
+  border-radius: 16px;
+  box-shadow: 0 24px 44px color-mix(in srgb, var(--black) 16%, transparent);
+  pointer-events: none;
+}
+
+.ride-accordion__row:not(.is-ready) .ride-accordion__panel:first-child,
+.ride-accordion__panel.is-expanded {
+  width: 52%;
+}
+
+.ride-accordion__row:not(.is-ready) .ride-accordion__panel:first-child::before,
+.ride-accordion__panel.is-expanded::before {
+  background: var(--studio);
+}
+
+.ride-accordion__panel-inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: 28px 10% 22px 12%;
+}
+
+.ride-accordion__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 0;
+  background: transparent;
+  transform: skewX(-10deg);
+  cursor: pointer;
+}
+
+.ride-accordion__panel.is-expanded .ride-accordion__hit {
+  pointer-events: none;
+}
+
+.ride-accordion__row:not(.is-ready) .ride-accordion__panel:first-child
+.ride-accordion__panel.is-expanded {
+  opacity: 0;
+}
+
+.ride-accordion__collapsed {
+  position: absolute;
+  top: 28px;
+  left: 30%;
+  z-index: 3;
+  margin: 0;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
+  font-size: 14px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.ride-accordion__row:not(.is-ready) .ride-accordion__panel:first-child .ride-accordion__collapsed,
+.ride-accordion__panel.is-expanded .ride-accordion__collapsed {
+  opacity: 0;
+}
+
+.ride-accordion__copy,
+.ride-accordion__details {
+  position: relative;
+  z-index: 3;
+}
+
+.ride-accordion__row:not(.is-ready) .ride-accordion__panel:not(:first-child) .ride-accordion__copy,
+.ride-accordion__row:not(.is-ready) .ride-accordion__panel:not(:first-child) .ride-accordion__details,
+.ride-accordion__panel:not(.is-expanded) .ride-accordion__copy,
+.ride-accordion__panel:not(.is-expanded) .ride-accordion__details {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ride-accordion__count {
+  margin: 0;
+  /* font-family: var(--font-jetbrains), "JetBrains Mono", monospace; */
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.ride-accordion__name {
+  margin: 8px 0 0;
+  font-family: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  font-size: clamp(3.6rem, 6.4vw, 6.4rem);
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  color: var(--black);
+}
+
+.ride-accordion__finish {
+  margin: 10px 0 0;  
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.ride-accordion__media {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ride-accordion__bike {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(46vw, 520px);
+  height: min(46vw, 400px);
+  transform: translate(-50%, -50%);
+}
+
+.ride-accordion__image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+.ride-accordion__panel:not(.is-expanded) .ride-accordion__image {
+  filter: saturate(0.42);
+}
+
+.ride-accordion__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  z-index: 1;
+  width: min(30vw, 360px);
+  height: 34px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--black) 34%, transparent), transparent);
+  pointer-events: none;
+}
+
+.ride-accordion__summary {
+  max-width: 38ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--black);
+}
+
+.ride-accordion__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ride-accordion__specs li {
+  padding: 5px 10px;
+  border: 1px solid var(--black);
+  border-radius: 999px;
+  color: var(--black);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ride-accordion__cta {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 16px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-jetbrains), "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.ride-accordion__cta:hover,
+.ride-accordion__cta:focus-visible {
+  background: var(--black);
+}
+
+.ride-accordion__progress {
+  position: absolute;
+  left: 3.4vw;
+  right: 3.4vw;
+  bottom: 14px;
+  height: 2px;
+  background: color-mix(in srgb, var(--black) 16%, transparent);
+}
+
+.ride-accordion__progress span {
+  display: block;
+  height: 100%;
+  background: var(--black);
+  transform: scaleX(var(--ride-progress));
+  transform-origin: left center;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .ride-accordion__inner {
+    padding: 86px 18px 22px;
+  }
+
+  .ride-accordion__heading {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+  }
+
+  .ride-accordion__name {
+    font-size: clamp(2.8rem, 6vw, 4.4rem);
+  }
+
+  .ride-accordion__bike {
+    width: min(42vw, 480px);
+    height: min(42vw, 480px);
+  }
+}
+
+@media (max-width: 767px) {
+  .ride-accordion__pin {
+    height: auto;
+    overflow: visible;
+  }
+
+  .ride-accordion__inner {
+    height: auto;
+    padding: 84px 14px 28px;
+    gap: 14px;
+  }
+
+  .ride-accordion__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ride-accordion__heading {
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+  }
+
+  .ride-accordion__filters {
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+
+  .ride-accordion__row {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  .ride-accordion__panel,
+  .ride-accordion__panel:first-child {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .ride-accordion__panel::before,
+  .ride-accordion__hit {
+    transform: none;
+  }
+
+  .ride-accordion__panel-inner {
+    /* padding: 18px 16px 16px; */
+    min-height: 92px;
+  }
+
+  .ride-accordion__panel.is-expanded .ride-accordion__panel-inner {
+    min-height: 0;
+  }
+
+  .ride-accordion__panel:not(.is-expanded) .ride-accordion__copy,
+  .ride-accordion__panel:not(.is-expanded) .ride-accordion__details,
+  .ride-accordion__panel:not(.is-expanded) .ride-accordion__shadow {
+    display: none;
+  }
+
+  .ride-accordion__collapsed {
+    writing-mode: horizontal-tb;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+  }
+
+  .ride-accordion__panel.is-expanded .ride-accordion__collapsed {
+    display: none;
+  }
+
+  .ride-accordion__name {
+    font-size: clamp(2.8rem, 14vw, 3.8rem);
+  }
+
+  .ride-accordion__media {
+    height: min(72vw, 320px);
+    margin: 8px 0 12px;
+  }
+
+  .ride-accordion__bike {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+
+  .ride-accordion__image {
+    max-width: 100%;
+  }
+
+  .ride-accordion__panel:not(.is-expanded) .ride-accordion__media {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    width: 132px;
+    height: 76px;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
+  .ride-accordion__panel:not(.is-expanded) .ride-accordion__bike {
+    width: 132px;
+    height: 76px;
+  }
+
+  .ride-accordion__progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ride-accordion__panel,
+  .ride-accordion__bike,
+  .ride-accordion__progress span {
+    transition: none;
+  }
+}
